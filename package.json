@@ -2,18 +2,21 @@
   "name": "task-manager",
   "version": "0.1.0",
   "private": true,
-  "description": "Task Manager",
+  "description": "Task Manager with Google sign-in",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon --legacy-watch --watch app.js --watch .env app.js"
+    "dev": "nodemon --legacy-watch --watch app.js --watch db.js --watch routes --watch .env app.js"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "google-auth-library": "^11.4.1",
+    "mysql2": "^3.27.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
