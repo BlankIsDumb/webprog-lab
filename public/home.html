@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <img id="picture" alt="" width="64" height="64" referrerpolicy="no-referrer" hidden>
+    <h1 id="name">Loading…</h1>
+    <p id="email"></p>
+    <form method="post" action="/auth/logout">
+      <button class="button" type="submit">Log out</button>
+    </form>
+  </main>
+  <script>
+    async function load() {
+      const res = await fetch('/api/me');
+      if (res.status === 401) return location.replace('/login');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const me = await res.json();
+      document.getElementById('name').textContent = `Hi, ${me.name || me.email}`;
+      document.getElementById('email').textContent = me.email;
+      if (me.picture) {
+        const img = document.getElementById('picture');
+        img.src = me.picture;
+        img.hidden = false;
+      }
+    }
+    load().catch(() => {
+      document.getElementById('name').textContent = 'Could not load your profile';
+    });
+  </script>
+</body>
+</html>
